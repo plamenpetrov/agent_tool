@@ -2,8 +2,7 @@ from google.genai import types
 from google.adk.agents import LlmAgent
 from google.adk.models.google_llm import Gemini
 from google.adk.runners import InMemoryRunner
-from google.adk.sessions import InMemorySessionService
-from google.adk.tools import google_search, AgentTool, ToolContext
+from google.adk.tools import AgentTool
 from google.adk.code_executors import BuiltInCodeExecutor
 import asyncio
 import sys
@@ -40,9 +39,6 @@ retry_config = types.HttpRetryOptions(
     initial_delay=1,
     http_status_codes=[429, 500, 503, 504],  # Retry on these HTTP errors
 )
-
-
-# --- Tool Definitions (Simulated API Calls) ---
 
 def get_fee_for_payment_method(method: str) -> dict:
     """Looks up the transaction fee percentage for a given payment method.
@@ -157,7 +153,6 @@ enhanced_currency_agent = LlmAgent(
         AgentTool(agent=calculation_agent),  # Using the auxiliary agent as a tool
     ],
 )
-
 
 async def main():
     # Check for the key passed as a command-line argument
